@@ -51,3 +51,8 @@ In this SQL script, you:
 * Delete (drop) the `user` and `measurements` tables; executing this command first makes it easier for you to re-run the script later if you want to start over with the table.
 * Create an `user` table with six columns: id, name, email, password, created_at, updated_at. Each row’s id, created_at, and updated_at values are created automatically by the DBMS.
 * Create an `measurement` table with seven columns: id, user_id, weight, height, body_fat, created_at updated_at. Each row’s id, created_at, and updated_at values are created automatically by the DBMS.
+
+# Generate the project tables
+Execute the just created SQL script in the command prompt"
+```
+```
