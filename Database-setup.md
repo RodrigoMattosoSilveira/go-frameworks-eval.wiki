@@ -40,7 +40,7 @@ Change to the database you just created so you can add tables.
 
 ```
 mysql> use fitness;
-Database changed fitness
+Database changed
 ```
 
 # Write the SQL script to create our project tables
