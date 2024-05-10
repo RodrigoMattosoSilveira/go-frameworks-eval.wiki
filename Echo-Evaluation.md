@@ -38,6 +38,52 @@ ____________________________________O/_______
 ⇨ http server started on [::]:8080
 ```
 
+if you attempt to reach the host:
+```
+$ curl localhost:8080
+{"message":"Not Found"}
+```
+
+As you can see, we get a 404 page not found error. This is because we have not defined any routes yet. Let’s define a new route to handle the `/` endpoint.
+
+Create a new directory called `cmd` in the root directory of the project. We will then create a new directory called `handlers` inside the `cmd` directory. We will then create a new file called `rootHandler.go` inside the `handlers` directory.
+
+In the `handlers.go` file, we will define a new function called Home that will handle the `/` endpoint.
+
+`/projects/go-frameworks-eval/src/cmd/handlers/roothandler.go`
+```
+package handlers
+
+import (
+  "net/http"
+
+  "github.com/labstack/echo/v4"
+)
+
+func Home(c echo.Context) error {
+  return c.String(http.StatusOK, "Hello, World!")
+}
+```
+The Home function takes in an `echo.Context as a parameter` containing the request and response objects. In this function, the software returns a `200 OK` status code and a `Hello, World!` message.
+
+Next, we will import the `handlers` package in the `main.go` file and register the `Home` handler to the `/` endpoint.
+
+`/projects/go-frameworks-eval/src/main.go`
+```
+import (
+  "github.com/labstack/echo/v4"
+  "fitness-api/cmd/handlers"
+)
+
+func main() {
+  e := echo.New()
+  e.GET("/", handlers.Home)
+  e.Logger.Fatal(e.Start(":8080"))
+}
+```
+
+| :exclamation:  Remember to run `go mod tidy` after adding a new package to the project.   |
+|-----------------------------------------------------------------------------------------|
 ## Dotenv
 ## Connecting to the database
 # CRUD 
