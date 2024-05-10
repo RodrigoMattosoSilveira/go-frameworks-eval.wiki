@@ -1,4 +1,5 @@
 * [Home](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki)
+* [Project and Database setup](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Database-setup)
 * [Echo Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Evaluation)
 * [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
 * [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
