@@ -14,7 +14,7 @@ go mod init madronetek.com/go-frameworks-eval
 ```
 
 # Set up a database
-Uses the [MySQL CLI](https://dev.mysql.com/doc/refman/8.0/en/mysql.html) to define and activate the `fitness` database:
+Use the [MySQL CLI](https://dev.mysql.com/doc/refman/8.0/en/mysql.html) to define and activate the `fitness` database:
 
 Open a new command prompt:
 ```
@@ -97,3 +97,18 @@ $ mysql > select * from user;
 ```
 $ mysql > select * from measurements;
 ```
+
+# Find and Import the MySQL Driver
+Now that you’ve got a database with its tables data, locate and import the MySQL database driver that will translate requests you make through functions in the `database/sql` package into requests the database understands.
+
+In your browser, visit the [SQLDrivers](https://go.dev/wiki/SQLDrivers) wiki page to identify a driver you can use.
+
+Use the list on the page to identify the driver you’ll use. For accessing MySQL in this tutorial, you’ll use [Go-MySQL-Driver](https://github.com/go-sql-driver/mysql/).
+
+Open a different command prompt and, import the driver:
+```
+$ cd ~/projects/go-frameworks-eval/src
+$ go get -u github.com/go-sql-driver/mysql
+```
+
+With the driver imported, you’ll start writing code to access the database.
