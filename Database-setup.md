@@ -13,6 +13,36 @@ cd src
 go mod init madronetek.com/go-frameworks-eval
 ```
 
+# Set up a database
+Uses the [MySQL CLI](https://dev.mysql.com/doc/refman/8.0/en/mysql.html) to define and activate the `fitness` database:
+
+Open a new command prompt:
+```
+$
+```
+
+At the command prompt, log into MySQL:
+
+```
+$ mysql -u root -p
+Enter password: <<type the root password>>
+
+mysql>
+```
+
+At the mysql command prompt, create a database.
+
+```
+mysql> create database fitness;
+```
+
+Change to the database you just created so you can add tables.
+
+```
+mysql> use fitness;
+Database changed fitness
+```
+
 # Write the SQL script to create our project tables
 You will write this script in the `go-frameworks-eval/src/sql` folder
 ```
