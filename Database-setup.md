@@ -85,4 +85,15 @@ In this SQL script, you:
 # Generate the project tables
 Execute the just created SQL script in the command prompt"
 ```
+$ mysql > source /path/to/create-tables.sql
+```
+At your`mysql` command prompt, use a SELECT statement to verify you’ve successfully created the tables:
+
+```
+$ mysql > select * from user;
+```
+
+
+```
+$ mysql > select * from measurements;
 ```
