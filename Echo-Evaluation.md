@@ -1,7 +1,7 @@
 * [Install Echo](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Install-Echo)
 * [Create the Echo API](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Create-the-Echo-API)
 * [Write the Echo API Framework](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Write-the-Echo-API-Framework)
-* Connect with the MySQL Database
+* [Connect with the MySQL-Database](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Connect-with-the-MySQL-Database)
 
 ## Creating the User and Measurement Models
 Create a new directory called `models` in the `cmd` directory. You will then create a new file called `user.go` inside the `models` directory.
