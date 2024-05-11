@@ -112,11 +112,16 @@ Write a new file called `.env` in the root directory of the project. We will the
 ```
 DB_HOST=localhost
 DB_ADRESS=127.0.0.1:3306
-DB_USER=mysql
-DB_PASSWORD=Rrqmss1#
 DB_NAME=fitness
 DB_NET=tcp
 DB_ADRESS=tcp
+```
+
+### Set the database secrets
+Execute the following commands:
+```
+$ export DBUSER=root
+$ export DBPASS=Rrqmss1#
 ```
 
 ## Connect
@@ -146,8 +151,8 @@ func InitDB() {
 	}
 
 	cfg := mysql.Config{
-        User: os.Getenv("DB_USER"),
-        Passwd: os.Getenv("DB_PASSWORD"),
+        User: os.Getenv("DBENV1"),
+        Passwd: os.Getenv("DBENV2"),
         Net: os.Getenv("DB_NET"),
         Addr: os.Getenv("DB_ADDRESS"),
         DBName: "fitness",
