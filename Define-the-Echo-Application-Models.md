@@ -17,7 +17,7 @@ This file will contain:
   * `CreatedAt`
   * `UpdatedAt`
 
-`/projects/go-frameworks-eval/src/cmd/modles`
+`/projects/go-frameworks-eval/src/cmd/models`
 ```
 package models
 
