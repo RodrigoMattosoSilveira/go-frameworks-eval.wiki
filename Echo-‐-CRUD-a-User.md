@@ -30,7 +30,7 @@ In this function, we
   * the SQL query
   * the query parameters. 
 
-The `db.QueryRow()` function returns a `sql.Row` object; use the `sql.Row.Scan()` function to scan the returned row and assign the value to the `user.I` field.
+The `db.QueryRow()` function returns a `sql.Row` object; use the `sql.Row.Scan()` function to scan the returned row and assign the value to the `user.Id` field.
 
 # Define the User Handler
 Write a new file called `handleUsers.go` inside the `handlers` directory; then define a new function called `CreateUser` that will create a new user in the database.
