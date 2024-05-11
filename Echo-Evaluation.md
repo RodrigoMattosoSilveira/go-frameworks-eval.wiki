@@ -1,9 +1,5 @@
-# Install Echo
-At the project's `src` folder:
-* import `echo`: `$ go get -u -d github.com/labstack/echo/v4`
-* import `echo middleware`: `$ go get -u -d github.com/labstack/echo/v4/middleware`
-
-# Creating the API
+* Install Echo(https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Install-Echo)
+* Creating the Echo API
 # Write the API software
 Write a new file called main.go in the `src` directory of the project. We will then import the required packages and initialize the Echo framework.
 
