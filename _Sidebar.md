@@ -4,5 +4,6 @@
   * [Install Echo](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Install-Echo)
   * [Define the Echo API](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Create-the-Echo-API)
   * [Write the Echo API Framework](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Write-the-Echo-API-Framework)
+  * [Connect with the MySQL-Database](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Connect-with-the-MySQL-Database)
 * [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
 * [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
