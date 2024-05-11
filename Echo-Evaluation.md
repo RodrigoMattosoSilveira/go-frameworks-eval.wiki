@@ -1,5 +1,5 @@
-* Install Echo(https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Install-Echo)
-* Creating the Echo API
+* [Install Echo](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Install-Echo)
+* Create the Echo API
 # Write the API software
 Write a new file called main.go in the `src` directory of the project. We will then import the required packages and initialize the Echo framework.
 
