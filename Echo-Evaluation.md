@@ -224,8 +224,24 @@ ____________________________________O/_______
 ## Creating the User and Measurement Models
 Create a new directory called `models` in the `cmd` directory. You will then create a new file called `user.go` inside the `models` directory.
 
-This file will contain the `User` model with `ID`, `Name`, `Email`, `Password`, `CreatedAt`, and `UpdatedAt` fields, and the `Measurements` model will have the `ID`, `UserId`, `Weight`, `Height`, `BodyFat`, and CreatedAt`, and `UpdatedAt` fields.
+This file will contain:
+* the `User` model with the fields:
+  * `ID`
+  * `Name`,
+  * `Email`, 
+  * `Password`, 
+  * `CreatedAt`, 
+  * `UpdatedAt` 
+* the `Measurements` model with the fields:
+  * `ID`, 
+  * `UserId`, 
+  * `Weight`, 
+  * `Height`, 
+  * `BodyFat`,  
+  * `CreatedAt`
+  * `UpdatedAt`
 
+`/projects/go-frameworks-eval/src/cmd/modles`
 ```
 package models
 
@@ -251,7 +267,7 @@ type Measurements struct {
 
 }
 ```
-`/projects/go-frameworks-eval/src/cmd/modles`
+
 
 # CRUD 
 ## Create
