@@ -6,6 +6,7 @@
   * [Write the API Framework](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Write-the-Echo-API-Framework)
   * [Connect with the MySQL Database](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Connect-with-the-MySQL-Database)
   * [Define the Application Models](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Define-the-Echo-Application-Models)
-  * [CRUD an User](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-%E2%80%90-Create-a-User-Record)
+  * [Create a User Record](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-%E2%80%90-Create-a-User-Record)
+  * [Create a Measurements Record](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-%E2%80%90-Create-a-Measurements-Record)
 * [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
 * [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
