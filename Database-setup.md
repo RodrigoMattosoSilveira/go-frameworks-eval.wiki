@@ -2,6 +2,7 @@
 You will use the same base project and [MySQL](https://dev.mysql.com/) database set up for all evaluations.
 
 # Clone and initialize the project
+I have a repository including the basic artifacts to kick of our evaluations. I clode my engineering projects to `~/projets`.
 ```
 $ cd ~/projects
 git clone git@github.com:RodrigoMattosoSilveira/go-frameworks-eval.git
