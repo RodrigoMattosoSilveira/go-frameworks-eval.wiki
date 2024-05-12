@@ -36,7 +36,6 @@ import (
 	"os"
 
 	"github.com/joho/godotenv"
-	_ "github.com/lib/pq"
 )
 
 
@@ -49,11 +48,12 @@ func InitDB() {
 	}
 
 	cfg := mysql.Config{
-        User: os.Getenv("DBENV1"),
-        Passwd: os.Getenv("DBENV2"),
+        User: os.Getenv("DBUSER"),
+        Passwd: os.Getenv("DBPASS"),
         Net: os.Getenv("DB_NET"),
         Addr: os.Getenv("DB_ADDRESS"),
         DBName: "fitness",
+        ParseTime: true,
     }
 
     db, err = sql.Open("mysql", cfg.FormatDSN())
@@ -67,6 +67,13 @@ func InitDB() {
     }
 
 	fmt.Println("Successfully connected to fitness database")
+}
+
+// Incliuded in the repository, but not in the blog;
+// I was not able to send the author a note to inform him
+// 
+func GetDB() *sql.DB {
+	return db
 }
 ```
 
