@@ -50,35 +50,34 @@ $ mkdir sql
 ```
 
 Use your text editor to write the `create-table.sql` sql script:
+`~/projects/go-frameworks-eval/src/sql/setup-fitness-db.sql`
 ```
-DROP TABLE IF EXISTS user;
-CREATE TABLE user (
-  id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  name VARCHAR (255) NOT NULL,
-  email VARCHAR (255) NOT NULL,
-  password VARCHAR (255) NOT NULL,
-  created_at TIMESTAMP NOT NULL,
-  updated_at TIMESTAMP NOT NULL
-);
-
 DROP TABLE IF EXISTS measurements;
 CREATE TABLE measurements (
-  id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  user_id INTEGER NOT NULL,
+  id BIGINT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  user_id BIGINT NOT NULL,
   weight FLOAT NOT NULL,
   height FLOAT NOT NULL,
   body_fat FLOAT NOT NULL,
-  created_at TIMESTAMP NOT NULL,
-  updated_at TIMESTAMP NOT NULL
-  primary key (id),
-  FOREIGN KEY (user_id) REFERENCES user(id)
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_category FOREIGN KEY (user_id) REFERENCES user(id)
 );
 
+DROP TABLE IF EXISTS user;
+CREATE TABLE user (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  name VARCHAR (255) NOT NULL,
+  email VARCHAR (255) NOT NULL,
+  password VARCHAR (255) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
 ```
 
 In this SQL script, you:
 
-* Delete (drop) the `user` and `measurements` tables; executing this command first makes it easier for you to re-run the script later if you want to start over with the table.
+* Delete (drop) the `measurements` and `user` tables, in this order; executing this command first makes it easier for you to re-run the script later if you want to start over with the table.
 * Create an `user` table with six columns: id, name, email, password, created_at, updated_at. Each row’s id, created_at, and updated_at values are created automatically by the DBMS.
 * Create an `measurement` table with seven columns: id, user_id, weight, height, body_fat, created_at updated_at. Each row’s id, created_at, and updated_at values are created automatically by the DBMS.
 
