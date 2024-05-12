@@ -1,3 +1,9 @@
+You will take the following steps:
+* Define a User Repository
+* Define the User Handler
+* Define the User Created Route
+* Validate the work
+
 # Define a User Repository
 * Define a new directory called `repositories` in the `cmd` directory.
 * Write a new file called `userDb.go` inside the `repositories` directory.
@@ -75,6 +81,7 @@ import (
   "madronetek.com/go-frameworks-eval/cmd/repositories"
 )
 
+# Define the User Create Route
 func main() {
   e := echo.New()
   e.GET("/", handlers.Home)
@@ -88,7 +95,29 @@ func main() {
 
 On running: `$ go run .` command, we will get the Successfully connected to database message on the terminal.
 
-If you are using `Postman` or a similar API testing platform, you can test the API by sending a POST request to the http://localhost:8080/users endpoint with the following request body.
+# Validate the work
+## Using cURL
+This is the simplest way. With the server running, execute the following command at a terminal window:
+the command line:
+```
+$  curl --json '{"name": "John Doe", "email": "john@mail.com", "password": "password"}' localhost:8080/users
+$ {"id":15,"name":"John Doe","email":"john@mail.com","password":"password","created_at":"2024-05-12T11:04:03Z","updated_at":"2024-05-12T11:04:03Z"}
+```
+
+## Use mysql to inspect it
+With the server running, and `mysq` running on its own terminal window:
+```
+mysql> select * from user;
++----+----------+---------------+----------+---------------------+---------------------+
+| id | name     | email         | password | created_at          | updated_at          |
++----+----------+---------------+----------+---------------------+---------------------+
+|... |  ....... | ............. | ........ | ................... | ................... |
+| 15 | John Doe | john@mail.com | password | 2024-05-12 11:04:03 | 2024-05-12 11:04:03 |
++----+----------+---------------+----------+---------------------+---------------------+
+mysql> 
+```
+## Using a Web browser
+Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a POST request to the http://localhost:8080/users endpoint with the following request body.
 
 ```
 {
@@ -106,7 +135,7 @@ If the user is created successfully, you will get the following response.
   "name": "John Doe",
   "email": "john@mail.com",
   "password": "password",
-  "created_at": "0001-01-01T00:00:00Z",
-  "updated_at": "0001-01-01T00:00:00Z"
+  "created_at": "2024-05-12 11:04:03",
+  "updated_at": "2024-05-12 11:04:03"
 }
 ```
