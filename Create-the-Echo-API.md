@@ -1,7 +1,7 @@
 # Write the API software
 Write a new file called main.go in the `src` directory of the project. We will then import the required packages and initialize the Echo framework.
 
-`/projects/go-frameworks-eval\src\main.go`
+`/projects/go-frameworks-eval/src/main.go`
 ```
 package main
 
