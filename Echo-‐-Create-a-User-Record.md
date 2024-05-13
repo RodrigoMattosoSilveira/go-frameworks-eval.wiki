@@ -8,25 +8,47 @@ You will take the following steps:
 * Define a new directory called `repositories` in the `cmd` directory.
 * Write a new file called `userDb.go` inside the `repositories` directory.
 
-In the `userDb.go` file, write a new function called `CreateUser` that will create a new user in the database.
+In the `userDb.go` file, write a new function called `CreateUser` that will create a new user record in the database.
 
 `~/projects/go-frameworks-eval/src/cmd/repositories/userDb.go`
 ```
 package repositories
 
 import (
-  "madronetek.com/go-frameworks-eval/cmd/models"
-  "madronetek.com/go-frameworks-eval/cmd/storage"
+	"database/sql"
+	"fmt"
+	"madronetek.com/go-frameworks-eval/cmd/models"
+	"madronetek.com/go-frameworks-eval/cmd/storage"
 )
 
 func CreateUser(user models.User) (models.User, error) {
-  db := storage.GetDB()
-  sqlStatement := `INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING id`
-  err := db.QueryRow(sqlStatement, user.Name, user.Email, user.Password).Scan(&user.Id)
-  if err != nil {
-    return user, err
-  }
-  return user, nil
+	db := storage.GetDB()
+
+	// POSTGRESQL
+	//  
+	// sqlStatement := `INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING Id`
+
+	// MySQL
+	//  
+	result, err := db.Exec("INSERT INTO user (name, email, password) VALUES (?, ?, ?)", user.Name, user.Email, user.Password)
+	if err != nil {
+		return user, err
+	}
+
+	id, err := result.LastInsertId()
+	if err != nil {
+		return user, err
+	}
+
+	row := db.QueryRow("SELECT * FROM user WHERE Id = ?", id)
+    if err := row.Scan(&user.Id, &user.Name, &user.Email, &user.Password, &user.CreatedAt, &user.UpdatedAt); err != nil {
+        if err == sql.ErrNoRows {
+            return user, fmt.Errorf("id %d: no such user", id)
+        }
+        return user, fmt.Errorf("id %d: %v", id, err)
+    }
+
+	return user, nil
 }
 ```
 
@@ -39,7 +61,7 @@ In this function, we
 The `db.QueryRow()` function returns a `sql.Row` object; use the `sql.Row.Scan()` function to scan the returned row and assign the value to the `user.Id` field.
 
 # Define the User Handler
-Write a new file called `handleUsers.go` inside the `handlers` directory; then define a new function called `CreateUser` that will create a new user in the database.
+Write a new file called `handleUsers.go` inside the `handlers` directory; then define a new function called `CreateUser` that will create a new user record in the database.
 
 `~/projects/go-frameworks-eval/src/cmd/handlers/handleUsers.go`
 ```
