@@ -20,7 +20,7 @@ import (
 	"madronetek.com/go-frameworks-eval/cmd/storage"
 )
 
-func CreateMeasurements(Measurements models.Measurements) (models.Measurements, error) {
+func CreateMeasurementsDb(Measurements models.Measurements) (models.Measurements, error) {
 	db := storage.GetDB()
 
 	result, err := db.Exec("INSERT INTO Measurements (user_id, weight, height, body_fat) VALUES (?, ?, ?)", 
@@ -76,7 +76,7 @@ import (
   "github.com/labstack/echo/v4"
 )
 
-func CreateUser(c echo.Context) error {
+func CreateUserHandler(c echo.Context) error {
   user := models.User{}
   c.Bind(&user)
   newUser, err := repositories.CreateUser(user)
