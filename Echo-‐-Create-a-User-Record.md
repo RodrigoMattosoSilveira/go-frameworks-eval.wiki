@@ -21,7 +21,7 @@ import (
 	"madronetek.com/go-frameworks-eval/cmd/storage"
 )
 
-func CreateUser(user models.User) (models.User, error) {
+func CreateUserDb(user models.User) (models.User, error) {
 	db := storage.GetDB()
 
 	// POSTGRESQL
@@ -75,7 +75,7 @@ import (
   "github.com/labstack/echo/v4"
 )
 
-func CreateUser(c echo.Context) error {
+func CreateUserHandler(c echo.Context) error {
   user := models.User{}
   c.Bind(&user)
   newUser, err := repositories.CreateUser(user)
