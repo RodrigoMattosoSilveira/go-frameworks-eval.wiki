@@ -10,53 +10,62 @@ To update the user create a new function called UpdateUser in the usersDb.go fil
 `~/projects/go-frameworks-eval/src/cmd/repositories/usersDb.go`
 ```
 ...
-
-func UpdateUser(user models.User, id int64) (models.User, error) {
+func UpdateUserDb(user models.User, id int64) (models.User, error) {
 	db := storage.GetDB()
 
 	// MySQL
-	//  
-	_, err := db.Exec("UPDATE user SET name =  ?, email = ?, password = ? WHERE id  = ?)", user.Name, user.Email, user.Password, user.Id)
+	sqlStatement := `
+	UPDATE user 
+	SET 
+		name = ?, 
+		email = ?, 
+		password = ?
+	WHERE id = ?`
+	_, err := db.Exec(sqlStatement, user.Name, user.Email, user.Password, id)
 	if err != nil {
 		return user, err
 	}
 
-	row := db.QueryRow("SELECT * FROM user WHERE Id = ?", user.Id)
-    if err := row.Scan(&user.Id, &user.Name, &user.Email, &user.Password, &user.CreatedAt, &user.UpdatedAt); err != nil {
-        if err == sql.ErrNoRows {
-            return user, fmt.Errorf("id %d: no such user", user.Id)
-        }
-        return user, fmt.Errorf("id %d: %v", user.Id, err)
-    }
+
+	row := db.QueryRow("SELECT * FROM user WHERE id = ?", id)
+	if err := row.Scan(&user.Id, &user.Name, &user.Email, &user.Password, &user.CreatedAt, &user.UpdatedAt); err != nil {
+		if err == sql.ErrNoRows {
+			return user, fmt.Errorf("id %d: no such user", user.Id)
+		}
+	
+		return user, fmt.Errorf("id %d: %v", user.Id, err)
+	}
 
 	return user, nil
 }
+
+...
 ```
 
 * Write new the `HandleUpdateUser` function
 `~/projects/go-frameworks-eval/src/cmd/handlers/handlerUsers.go`
 ```
 ...
-func HandleUpdateUser(c echo.Context) error {
+unc UpdateUserHandler(c echo.Context) error {
 	id := c.Param("id")
-  
-	idInt, err := strconv.Atoi(id)
+
+	idInt, err := strconv.ParseInt(id, 10, 64)
 	if err != nil {
-	  return c.JSON(http.StatusInternalServerError, err.Error())
+		return c.JSON(http.StatusInternalServerError, err.Error())
 	}
-  
+
 	user := models.User{}
 	c.Bind(&user)
-	updatedUser, err := repositories.UpdateUser(user, idInt)
+	updatedUser, err := repositories.UpdateUserDb(user, idInt)
 	if err != nil {
-	  return c.JSON(http.StatusInternalServerError, err.Error())
+		return c.JSON(http.StatusInternalServerError, err.Error())
 	}
 	return c.JSON(http.StatusOK, updatedUser)
-  }
+}
 ...
 ```
 
-`UpdateUser` will take the `id` parameter from the URL and use it to update the user in the database. Note the requirements to convert the id parameter to an `int64` before we can use it to update the user.
+`UpdateUserHandler` will take the `id` parameter from the URL and use it to update the user in the database. Note the requirements to convert the id parameter to an `int64` before we can use it to update the user.
 
 # Add a `route` to handle `updating an `user`
 In the main.go file, you will add a `route` to handle `updating an `user`
@@ -76,8 +85,8 @@ func main(){
 This is the simplest way. With the server running, execute the following command at a terminal window:
 the command line:
 ```
-$  curl --json '{"name": "John Doe", "email": "john@mail.com", "password": "password"}' localhost:8080/users
-$ {"id":15,"name":"John Doe","email":"john@mail.com","password":"password","created_at":"2024-05-12T11:04:03Z","updated_at":"2024-05-12T11:04:03Z"}
+$ curl -X PUT  --json '{"name": "Jonny Danado", "email": "danado@mail.com", "password": "danadao"}' localhost:8080/users/1
+{"id":1,"name":"Jonny Danado","email":"danado@mail.com","password":"danadao","created_at":"2024-05-12T11:28:14Z","updated_at":"2024-05-14T21:45:58Z"}
 ```
 
 ## Use mysql to inspect it
@@ -93,25 +102,24 @@ mysql> select * from user;
 mysql> 
 ```
 ## Using a Web browser
-Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a POST request to the http://localhost:8080/users endpoint with the following request body.
+Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a PUT request to the `http://localhost:8080/users/1` endpoint with the following request body.
 
 ```
 {
-  "name": "John Doe",
-  "email": "john@mail.com",
-  "password": "password"
-}
+   "name": "Jonny Danado", 
+   "email": "danado@mail.com", 
+   "password": "danadao"}
 ```
 
 If the user is created successfully, you will get the following response.
 
 ```
 {
-  "id": 1,
-  "name": "John Doe",
-  "email": "john@mail.com",
-  "password": "password",
-  "created_at": "2024-05-12 11:04:03",
-  "updated_at": "2024-05-12 11:04:03"
+    "id": 1,
+    "name": "Jonny Danado",
+    "email": "danado@mail.com",
+    "password": "danadao",
+    "created_at": "2024-05-12T11:28:14Z",
+    "updated_at": "2024-05-14T21:47:35Z"
 }
 ```
