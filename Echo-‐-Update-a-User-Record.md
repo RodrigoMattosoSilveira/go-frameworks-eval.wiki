@@ -35,6 +35,7 @@ func UpdateUser(user models.User, id int64) (models.User, error) {
 
 * Write new the `HandleUpdateUser` function
 `~/projects/go-frameworks-eval/src/cmd/handlers/handlerUsers.go`
+```
 ...
 func HandleUpdateUser(c echo.Context) error {
 	id := c.Param("id")
@@ -57,7 +58,7 @@ func HandleUpdateUser(c echo.Context) error {
 
 `UpdateUser` will take the `id` parameter from the URL and use it to update the user in the database. Note the requirements to convert the id parameter to an `int64` before we can use it to update the user.
 
-* Add a `route` to handle `updating an `user`
+# Add a `route` to handle `updating an `user`
 In the main.go file, you will add a `route` to handle `updating an `user`
 
 `~/projects/go-frameworks-eval/src/main.go`
