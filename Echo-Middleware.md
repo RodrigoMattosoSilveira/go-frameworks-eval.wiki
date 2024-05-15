@@ -75,5 +75,17 @@ server: cloudflare
 x-frame-options: SAMEORIGIN
 ```
 
-Lets implement CORS and see what happens.
+Let’s now add a middleware that will allow us to make requests from the front end. We will use the CORs middleware from Echo.
+
+`~/projects/go-frameworks-eval/src/main.go`
+```
+...
+e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
+  AllowOrigins: []string{"http://localhost:8080"},
+  AllowHeaders: []string{echo.HeaderOrigin, echo.HeaderContentType, echo.HeaderAccept},
+}))
+...
+```
+| :exclamation:  I was not able to make it work   |
+|-------------------------------------------------|
 
