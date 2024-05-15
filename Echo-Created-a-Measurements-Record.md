@@ -123,31 +123,30 @@ On running: `$ go run .` command, we will get the Successfully connected to data
 This is the simplest way. With the server running, execute the following command at a terminal window:
 the command line:
 ```
-$ curl --json '{"user_id": 1, "weight": 80, "height": 180,"body_fat": 20 }' localhost:8080/measurements
-{"id":1,"user_id":1,"weight":80,"height":180,"body_fat":20,"created_at":"2024-05-12T13:40:50Z","updated_at":"2024-05-12T13:40:50Z"}
+$ curl -X PUT  --json '{"weight": 180.0, "height": 69, "body_fat": 10.0}' localhost:8080/measurements/1
+{"id":3,"user_id":1,"weight":180,"height":69,"body_fat":10,"created_at":"2024-05-13T18:03:34Z","updated_at":"2024-05-14T18:48:22Z"}
 ```
 
 ## Use mysql to inspect it
 With the server running, and `mysq` running on its own terminal window:
 ```
-mysql> select * from user;
+mysql> select * from measurements where user_id = 1;
 +----+---------+--------+--------+----------+---------------------+---------------------+
 | id | user_id | weight | height | body_fat | created_at          | updated_at          |
 +----+---------+--------+--------+----------+---------------------+---------------------+
-|  1 |       1 |     80 |    180 |       20 | 2024-05-12 13:40:50 | 2024-05-12 13:40:50 |
+|  3 |       1 |    180 |     69 |       10 | 2024-05-13 18:03:34 | 2024-05-14 18:48:22 |
 +----+---------+--------+--------+----------+---------------------+---------------------+
 1 row in set (0.00 sec)
 mysql> 
 ```
 ## Using a Web browser
-Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a POST request to the http://localhost:8080/users endpoint with the following request body.
+Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a POST request to the http://localhost:8080/measurements/1 endpoint with the following request body.
 
 ```
 {
-  "user_id": 2,
-  "weight": 82,
-  "height": 182,
-  "body_fat": 22
+   "weight": 180.0, 
+   "height": 69,
+   "body_fat": 10.0
 }
 ```
 
@@ -155,12 +154,12 @@ If the user is created successfully, you will get the following response.
 
 ```
 {
-    "id": 2,
-    "user_id": 2,
-    "weight": 82,
-    "height": 182,
-    "body_fat": 22,
-    "created_at": "2024-05-12T13:44:06Z",
-    "updated_at": "2024-05-12T13:44:06Z"
+   "id":3,
+   "user_id":1,
+   "weight":180,
+   "height":69,
+   "body_fat":10,
+   "created_at":"2024-05-13T18:03:34Z",
+   "updated_at":"2024-05-14T18:48:22Z"
 }
 ```
