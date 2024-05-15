@@ -5,6 +5,10 @@ Results
 | :exclamation:  This URL will not work correctly with CORS.   |
 |--------------------------------------------------------------|
 
+| :exclamation:  Remember to run `go mod tidy` after adding a new package to the project.   |
+|-------------------------------------------------------------------------------------------|
+
+
 
 What's wrong?
 It does not have the access-control-allow-origin header set to *. Without this header, requests from other domains cannot be made to it via a users browser.
