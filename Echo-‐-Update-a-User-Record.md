@@ -1,11 +1,11 @@
 To update the user you will:
-* Write the `UpdateUser` function in the `usersDb.go` file;
-* Write new the `HandleUpdateUser` function in the `handleUsers.go` file.
-* Add a route to call the `handleUpdateUsers.go` in `main.go`;
+* Write the `UpdateUserDb` function in the `usersDb.go` file;
+* Write new the `UpdateUserHandler` function in the `handleUsers.go` file.
+* Add a route to call the `UpdateUserHandler.go` in `main.go`;
 * Validate the work;
 
 * Write the `UpdateUser` function;
-To update the user create a new function called UpdateUser in the usersDb.go file.
+To update the user create a new function called UpdateUserDb in the usersDb.go file.
 
 `~/projects/go-frameworks-eval/src/cmd/repositories/usersDb.go`
 ```
@@ -46,7 +46,7 @@ func UpdateUserDb(user models.User, id int64) (models.User, error) {
 `~/projects/go-frameworks-eval/src/cmd/handlers/handlerUsers.go`
 ```
 ...
-unc UpdateUserHandler(c echo.Context) error {
+func UpdateUserHandler(c echo.Context) error {
 	id := c.Param("id")
 
 	idInt, err := strconv.ParseInt(id, 10, 64)
