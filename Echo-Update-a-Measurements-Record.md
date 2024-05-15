@@ -10,34 +10,36 @@ To update `measurement` record create a new function called UpdateMeasurementsDb
 `~/projects/go-frameworks-eval/src/cmd/repositories/measurementsDb.go`
 ```
 ...
+
 func UpdateMeasurementsDb(measurements models.Measurements, id int64) (models.Measurements, error) {
-  db := storage.GetDB()
+	db := storage.GetDB()
 
-  // MySQL
-  sqlStatement := `
-  UPDATE measurements 
-  SET 
-    weight = ?, 
-    height = ?, 
-    body_fat = ?
-  WHERE user_id = ?`
-  _, err := db.Exec(sqlStatement, measurements.Weight, measurements.Height, measurements.BodyFat, id)
-  if err != nil {
-    measurements user, err
-  }
-
-  row := db.QueryRow("SELECT * FROM measurements WHERE id = ?", id)
-  if err := row.Scan(&measurements.Id, &measurements.UserId, &measurements.Weight, &measurements.Height, &measurements.BodyFat, &measurements.CreatedAt, &measurements.UpdatedAt); err != nil {
-    if err == sql.ErrNoRows {
-      return measurements, fmt.Errorf("id %d: no such measurements", measurements.UserId)
-    }
+	// TODO only update a measurements record for a user that already has one
+	// select exists (select * from measurements where user_id = measurements.UserId);
+	// 
+	sqlStatement := `
+	UPDATE measurements 
+	SET 
+	  weight = ?, 
+	  height = ?, 
+	   body_fat = ?
+	WHERE user_id = ?`
+	_, err := db.Exec(sqlStatement, measurements.Weight, measurements.Height, measurements.BodyFat, id)
+	if err != nil {
+	  return measurements, err
+	}
   
-    return user, fmt.Errorf("id %d: %v", measurements.UserId, err)
+	row := db.QueryRow("SELECT * FROM measurements WHERE user_id = ?", id)
+	if err := row.Scan(&measurements.Id, &measurements.UserId, &measurements.Weight, &measurements.Height, &measurements.BodyFat, &measurements.CreatedAt, &measurements.UpdatedAt); err != nil {
+	  if err == sql.ErrNoRows {
+		return measurements, fmt.Errorf("user_id %d: no such measurements", measurements.UserId)
+	  }
+	
+	  return measurements, fmt.Errorf("user_id %d: %v", measurements.UserId, err)
+	}
+  
+	return measurements, nil
   }
-
-  return user, nil
-}
-
 ...
 ```
 
@@ -46,22 +48,21 @@ func UpdateMeasurementsDb(measurements models.Measurements, id int64) (models.Me
 ```
 ...
 func UpdateMeasurementsHandler(c echo.Context) error {
-  id := c.Param("id")
-
-  idInt, err := strconv.ParseInt(id, 10, 64)
-  if err != nil {
-    return c.JSON(http.StatusInternalServerError, err.Error())
-  }
-
-  measurements := models.Measurements{}
-  c.Bind(&measurements)
-  updatedMeasurements, err := repositories.UpdateUserDb(measurements, idInt)
-  if err != nil {
-    return c.JSON(http.StatusInternalServerError, err.Error())
-  }
-  return c.JSON(http.StatusOK, updatedMeasurements)
+	id := c.Param("id")
+  
+	idInt, err := strconv.ParseInt(id, 10, 64)
+	if err != nil {
+	  return c.JSON(http.StatusInternalServerError, err.Error())
+	}
+  
+	measurements := models.Measurements{}
+	c.Bind(&measurements)
+	updatedMeasurements, err := repositories.UpdateMeasurementsDb(measurements, idInt)
+	if err != nil {
+	  return c.JSON(http.StatusInternalServerError, err.Error())
+	}
+	return c.JSON(http.StatusOK, updatedMeasurements)
 }
-...
 ```
 
 `UpdateMeasurementsHandler` will take the `id` parameter from the URL and use it to update the measurements in the database. Note the requirements to convert the id parameter to an `int64` before we can use it to update the measurements.
