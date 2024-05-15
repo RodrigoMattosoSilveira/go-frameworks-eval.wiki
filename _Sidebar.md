@@ -10,7 +10,6 @@
   * [Create a Measurements Record](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Created-a-Measurements-Record)
   * [Update a User Record](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-%E2%80%90-Update-a-User-Record)
   * [Update a Measurements Record](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Update-a-Measurements-Record)
-  * [Middleware: Logging and CORS]()
-  * [CORS]()
+  * [Middleware: Logging and CORS](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Middleware)
 * [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
 * [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
