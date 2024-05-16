@@ -80,8 +80,8 @@ In this step, the `main.go` logic instructs the server to associate an `HTTP req
 
 HTTP Handler functions should follow the `func(ctx *gofr.Context) (interface{}, error)` signature. They take a `context` as input, returning `two values`: the `response data` and an `error (set to nil when there is no error)`.
 
-GoFr [context](https://gofr.dev/docs/references/context) ctx *gofr.Context serves as a wrapper for requests, responses, and dependencies, providing various functionalities.
+GoFr [context](https://gofr.dev/docs/references/context) `ctx *gofr.Context` serves as a wrapper for `requests`, `responses`, and `dependencies`, providing various functionalities.
 
 ## Starting the server
 
-When the `main.go` logic executes `app.Run()`,  it `configures`, `initiates` and runs the `HTTP` server, `middlewares`. It manages essential features such as routes for health check endpoints, metrics server, favicon etc. It starts the server on the default port 8000.
+When the `main.go` logic executes `app.Run()`, it `configures`, `initiates` and runs the `HTTP` server, `middlewares`. It manages essential features such as routes for health check endpoints, metrics server, favicon etc. It starts the server on the default port 8000.
