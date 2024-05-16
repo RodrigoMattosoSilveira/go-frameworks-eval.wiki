@@ -1,5 +1,7 @@
 * [Home](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki)
 * [Project and Database setup](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Database-setup)
+* [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
+* [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
 * [Echo Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Evaluation)
   * [Install Echo](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Install-Echo)
   * [Define the API](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Create-the-Echo-API)
@@ -11,5 +13,3 @@
   * [Update a User Record](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-%E2%80%90-Update-a-User-Record)
   * [Update a Measurements Record](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Update-a-Measurements-Record)
   * [Middleware: Logging and CORS](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Middleware)
-* [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
-* [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
