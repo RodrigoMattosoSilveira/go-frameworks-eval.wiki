@@ -1,6 +1,8 @@
 * [Home](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki)
 * [Project and Database setup](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Database-setup)
 * [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
+  * [Install GoFr](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Installation)
+  * [Create the API](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Create-the-API]
   * [Hello Server]()
   * [Configuration]()
   * [Connecting Redis]()
