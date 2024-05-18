@@ -2,3 +2,4 @@ This is an evaluation of [Golang's](https://go.dev/) [GoFr](https://gofr.dev/) f
 
 Points
 * `gofr.New()` initializes the framework and handles various setup tasks like initializing `logger`, `metrics`, `datasources, `etc` based on the `configs`, and it has default configs. This is a welcome [Convention_over_configuration](https://en.wikipedia.org/wiki/Convention_over_configuration);
+`GoFr` architecture's enables the software engineer to avoid boiler plate logic out of the box, an important difference from `Echo`.
