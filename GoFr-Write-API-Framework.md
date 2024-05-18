@@ -58,3 +58,12 @@ If the user is read successfully, you will get the following response.
     }
 }
 ```
+
+# Insert a User record
+## Using cURL
+This is the simplest way. With the server running, execute the following command at a terminal window:
+the command line:
+```
+$  curl -X POST   localhost:9000/User/1
+{"data":{"id":1,"name":"Jonny Danada","email":"danada@mail.com","password":"danadona","created_at":"2024-05-12T11:28:14-07:00","updated_at":"2024-05-14T14:53:03-07:00"}}
+```
