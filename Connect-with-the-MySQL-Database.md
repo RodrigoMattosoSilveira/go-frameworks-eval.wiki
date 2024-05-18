@@ -10,9 +10,9 @@ Write a new file called `.env` in the root directory of the project. We will the
 ```
 DB_HOST=localhost
 DB_ADRESS=127.0.0.1:3306
+DB_PORT=3306
 DB_NAME=fitness
 DB_NET=tcp
-DB_ADRESS=tcp
 ```
 
 # Set the database secrets
