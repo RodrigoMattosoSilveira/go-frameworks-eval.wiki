@@ -17,7 +17,7 @@ type User struct {
 }
 ```
 
-# Read the User
+# Read a User
 ## Using cURL
 This is the simplest way. With the server running, execute the following command at a terminal window:
 the command line:
@@ -27,7 +27,7 @@ $  curl -X GET  localhost:9000/User/1
 ```
 
 ## Use mysql to inspect it
-With the server running, and `mysq` running on its own terminal window:
+With the server running, and `mysql` running on its own terminal window:
 ```
 mysql> select * from user where id =1;
 +----+--------------+-----------------+----------+---------------------+---------------------+
@@ -58,7 +58,94 @@ If the user is read successfully, you will get the following response.
     }
 }
 ```
+# Read many Users
+## Using cURL
+This is the simplest way. With the server running, execute the following command at a terminal window:
+the command line:
+```
+$  curl -X GET  localhost:9000/User
+{"data":[{"id":1,"name":"Jonny Danada","email":"danada@mail.com","password":"danadona","created_at":"2024-05-12T11:28:14-07:00","updated_at":"2024-05-14T14:53:03-07:00"},{"id":2,"name":"John Doe","email":"john@mail.com","password":"password","created_at":"2024-05-12T13:43:20-07:00","updated_at":"2024-05-12T13:43:20-07:00"},{"id":3,"name":"John Doe","email":"john@mail.com","password":"password","created_at":"2024-05-13T18:03:01-07:00","updated_at":"2024-05-13T18:03:01-07:00"},{"id":4,"name":"John Doe","email":"john@mail.com","password":"password","created_at":"2024-05-13T19:43:15-07:00","updated_at":"2024-05-13T19:43:15-07:00"},{"id":5,"name":"","email":"","password":"","created_at":"2024-05-18T09:50:06-07:00","updated_at":"2024-05-18T09:50:06-07:00"},{"id":6,"name":"","email":"","password":"","created_at":"2024-05-18T09:54:13-07:00","updated_at":"2024-05-18T09:54:13-07:00"},{"id":7,"name":"","email":"","password":"","created_at":"2024-05-18T09:56:04-07:00","updated_at":"2024-05-18T09:56:04-07:00"}]}
+```
 
+## Use `mysql` to inspect it
+With the server running, and `mysql` running on its own terminal window:
+```
++----+--------------+-----------------+----------+---------------------+---------------------+
+| id | name         | email           | password | created_at          | updated_at          |
++----+--------------+-----------------+----------+---------------------+---------------------+
+|  1 | Jonny Danada | danada@mail.com | danadona | 2024-05-12 11:28:14 | 2024-05-14 14:53:03 |
+|  2 | John Doe     | john@mail.com   | password | 2024-05-12 13:43:20 | 2024-05-12 13:43:20 |
+|  3 | John Doe     | john@mail.com   | password | 2024-05-13 18:03:01 | 2024-05-13 18:03:01 |
+|  4 | John Doe     | john@mail.com   | password | 2024-05-13 19:43:15 | 2024-05-13 19:43:15 |
+|  5 |              |                 |          | 2024-05-18 09:50:06 | 2024-05-18 09:50:06 |
+|  6 |              |                 |          | 2024-05-18 09:54:13 | 2024-05-18 09:54:13 |
+|  7 |              |                 |          | 2024-05-18 09:56:04 | 2024-05-18 09:56:04 |
++----+--------------+-----------------+----------+---------------------+---------------------+
+7 rows in set (0.00 sec)
+```
+## Using a Web browser
+Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a POST request to the http://localhost:9000/User/1 endpoint with the following request body.
+
+```
+No Input
+```
+
+If the user is read successfully, you will get the following response.
+
+```
+{
+    "data": [{
+        "id": 1,
+        "name": "Jonny Danada",
+        "email": "danada@mail.com",
+        "password": "danadona",
+        "created_at": "2024-05-12T11:28:14-07:00",
+        "updated_at": "2024-05-14T14:53:03-07:00"
+    }, {
+        "id": 2,
+        "name": "John Doe",
+        "email": "john@mail.com",
+        "password": "password",
+        "created_at": "2024-05-12T13:43:20-07:00",
+        "updated_at": "2024-05-12T13:43:20-07:00"
+    }, {
+        "id": 3,
+        "name": "John Doe",
+        "email": "john@mail.com",
+        "password": "password",
+        "created_at": "2024-05-13T18:03:01-07:00",
+        "updated_at": "2024-05-13T18:03:01-07:00"
+    }, {
+        "id": 4,
+        "name": "John Doe",
+        "email": "john@mail.com",
+        "password": "password",
+        "created_at": "2024-05-13T19:43:15-07:00",
+        "updated_at": "2024-05-13T19:43:15-07:00"
+    }, {
+        "id": 5,
+        "name": "",
+        "email": "",
+        "password": "",
+        "created_at": "2024-05-18T09:50:06-07:00",
+        "updated_at": "2024-05-18T09:50:06-07:00"
+    }, {
+        "id": 6,
+        "name": "",
+        "email": "",
+        "password": "",
+        "created_at": "2024-05-18T09:54:13-07:00",
+        "updated_at": "2024-05-18T09:54:13-07:00"
+    }, {
+        "id": 7,
+        "name": "",
+        "email": "",
+        "password": "",
+        "created_at": "2024-05-18T09:56:04-07:00",
+        "updated_at": "2024-05-18T09:56:04-07:00"
+    }]
+}
+```
 # Insert a User record
 ## Using cURL
 This is the simplest way. With the server running, execute the following command at a terminal window:
