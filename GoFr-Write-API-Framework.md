@@ -1,1 +1,1 @@
-asdasdas
+`GoFr` architecture's enables the software engineer to avoid boiler plate logic out of the box, an important difference from `Echo`. Given a `Model` expressed as a `Go` `type`, and a configured `database`, `GoFr` implements all the logic required to support `HTTP` `CRUD` requests to the `type`.
