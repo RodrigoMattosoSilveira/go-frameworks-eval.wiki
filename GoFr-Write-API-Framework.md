@@ -151,6 +151,22 @@ If the user is read successfully, you will get the following response.
 This is the simplest way. With the server running, execute the following command at a terminal window:
 the command line:
 ```
-$  curl -X POST   localhost:9000/User/1
-{"data":{"id":1,"name":"Jonny Danada","email":"danada@mail.com","password":"danadona","created_at":"2024-05-12T11:28:14-07:00","updated_at":"2024-05-14T14:53:03-07:00"}}
+$  curl -X POST --json '{"name": "Maria Safada", "email": "safada@mail.com", "password": "safadinha"}' localhost:9000/User
+{"data":"User successfully created with id: 0"}
 ```
+## Use `mysql` to inspect it
+With the server running, and `mysql` running on its own terminal window:
+```
+mysql> select * from user;
++----+--------------+-----------------+-----------+---------------------+---------------------+
+| id | name         | email           | password  | created_at          | updated_at          |
++----+--------------+-----------------+-----------+---------------------+---------------------+
+|  . | ............ | ............... | ........  | ................... | ................... |
+| 11 | Maria Safada | safada@mail.com | safadinha | 0000-00-00 00:00:00 | 0000-00-00 00:00:00 |
++----+--------------+-----------------+-----------+---------------------+---------------------+
+11 rows in set (0.00 sec)
+```
+
+There are two problems with this:
+* The id returned in the curl statement, 0, is incorrect;
+* `GoFr` inject zeros for the dates, preventing `MySql` to inject the default value
