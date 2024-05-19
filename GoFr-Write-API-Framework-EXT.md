@@ -42,10 +42,13 @@ func (u *User) Scan(value interface{}) error {
 }
 ```
 
-Write the `User` model in the `models` folder:
-`~/projects/go-frameworks-eval/src/models/user.go`
+# Handler
+`~/projects/go-frameworks-eval/src/cmd/handlers/user.go`
 ```
-package models
+Write the `User` handler in the `handlers` folder:
+`~/projects/go-frameworks-eval/src/handlers/user.go`
+```
+package handlers
 
 import "time"
 
