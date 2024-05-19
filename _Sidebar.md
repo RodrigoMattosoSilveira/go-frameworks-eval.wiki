@@ -4,6 +4,7 @@
   * [Install GoFr](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Installation)
   * [Create the API](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Create-the-API)
   * [Write the API Framework - OOTB](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Write-API-Framework-OOTB)
+  * [Write the API Framework - EXT](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Write-API-Framework-EXT)
   * [Hello Server]()
   * [Configuration]()
   * [Connecting Redis]()
