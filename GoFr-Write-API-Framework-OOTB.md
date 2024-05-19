@@ -1,4 +1,4 @@
-`GoFr` architecture's enables the software engineer to avoid boiler plate logic out of the box, an important difference from `Echo`. Given a `Model` expressed as a `Go` `type`, and a configured `database`, `GoFr` implements all the logic required to support `HTTP` `CRUD` requests to the `type`.
+`GoFr` out of the box, `OOTB`, architecture's enables the software engineer to avoid boiler plate logic out of the box, an important difference from `Echo`. Given a `Model` expressed as a `Go` `type`, and a configured `database`, `GoFr` implements all the logic required to support `HTTP` `CRUD` requests to the `type`.
 
 Write the `User` model in the `models` folder:
 `~/projects/go-frameworks-eval/src/models/user.go`
@@ -209,4 +209,4 @@ There are two problems with this:
 * The id returned in the curl statement, 0, is incorrect;
 * `GoFr` inject zeros for the dates, preventing `MySql` to inject the default value
 
-This limited `GoFr` out of the box HTTP handling functionality renders it impractical. Lets take a look at a customized version.
+This limited `GoFr` `OOTB` HTTP handling functionality renders it impractical. Let's take a look at a customized version.
