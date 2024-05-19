@@ -8,7 +8,38 @@ The pipeline to handle HTTP commands consists of
 * a `repository` to handle interactions with the persistence layer;
 
 # Model
-`~/projects/go-frameworks-eval/src/models/user/user.go`
+`~/projects/go-frameworks-eval/src/cmd/models/user.go`
+```
+package models
+
+import (
+	"database/sql/driver"
+	"encoding/json"
+	"errors"
+	"time"
+) 
+
+type User struct {
+  Id        int64     `json:"id"`
+  Name      string    `json:"name"`
+  Email     string    `json:"email"`
+  Password  string    `json:"password"`
+  CreatedAt time.Time `json:"created_at"`
+  UpdatedAt time.Time `json:"updated_at"`
+}
+
+func (u User) Value() (driver.Value, error) {
+	return json.Marshal(u)
+}
+
+func (u *User) Scan(value interface{}) error {
+	b, ok := value.([]byte)
+	if !ok {
+		return errors.New("type assertion to []byte failed")
+	}
+
+	return json.Unmarshal(b, &u)
+}
 ```
 
 Write the `User` model in the `models` folder:
