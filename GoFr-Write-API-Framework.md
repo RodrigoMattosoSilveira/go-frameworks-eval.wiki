@@ -17,6 +17,43 @@ type User struct {
 }
 ```
 
+Configure `GoFr` to handle `HTTP` requests for `User`:
+`~/projects/go-frameworks-eval/src/main.go`
+ackage main
+
+import (
+	"fmt"
+	"os"
+
+	"log/slog"
+
+	"gofr.dev/pkg/gofr"
+	"madronetek.com/go-frameworks-eval/cmd/models"
+)
+
+func main() {
+
+	// initialise gofr object
+	app := gofr.New()
+
+	// register route greet
+	app.GET("/greet", func(ctx *gofr.Context) (interface{}, error) {
+		return "Hello World!", nil
+	})
+
+	// AddRESTHandlers creates CRUD handles for the given entity
+	err := app.AddRESTHandlers(&models.User{})
+	if err != nil {
+		return
+	}
+	slog.Info(fmt.Sprintf("Configured = %s CRUD handler", "user"))
+
+	// Runs the server, it will listen on the default port 8000.
+	// it can be over-ridden through configs
+	app.Run()
+}
+```
+
 # Read a User
 ## Using cURL
 This is the simplest way. With the server running, execute the following command at a terminal window:
@@ -167,6 +204,9 @@ mysql> select * from user;
 11 rows in set (0.00 sec)
 ```
 
+# Shortcoming
 There are two problems with this:
 * The id returned in the curl statement, 0, is incorrect;
 * `GoFr` inject zeros for the dates, preventing `MySql` to inject the default value
+
+This limited `GoFr` out of the box HTTP handling functionality renders it impractical. Lets take a look at a customized version.
