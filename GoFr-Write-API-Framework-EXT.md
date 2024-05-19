@@ -3,46 +3,74 @@ The `GoFr` `OOTB` HTTP handling functionality is limited and renders it impracti
 # Architecture
 The pipeline to handle HTTP commands consists of
 * a `model` to define the `type` `GoFr` will use to handle the domain's `HTTP` request;
-* a `handler` to marshal the `domain data` from the `HTTP request` into the `type`, to validate the `domain data`, and to establish the hooks required by `GoFr` to handle the domain's `HTTP requests`;
-* a `service` to handle middleware functionality, it will be passthrough in this example;
 * a `repository` to handle interactions with the persistence layer;
+* a `service` to handle middleware functionality, it will be passthrough in this example;
+* a `handler` to marshal the `domain data` from the `HTTP request` into the `type`, to validate the `domain data`, and to establish the hooks required by `GoFr` to handle the domain's `HTTP requests`;
 
 # Model
-`~/projects/go-frameworks-eval/src/cmd/models/user.go`
+[link]() to `Github` `User` model package
+
+A few comments about the `User` type:
+* CreatedAt - The RDMS adds it when it inserts the record;
+* UpdatedAt - The RDMS adds it when it inserts the record, and updates when it updates any of the record's columns; 
+* DeletedAt - The RDMS adds it when it deletes the record; used by filters selecting only active record(s);
+
+
+# Repository
+We define two structures:
+* `RepositoryInt` exposes the interface required by `GoFr`;
+* `User` package, handles actual interactions with the `RDMS`;
+
+## `UserInt` interface
+[link]() to Github `RepositoryInt` interface file
+
+## `User` package 
+This package consists of:
+* a local structure, `repository`;
+* a number of `repository` methods, each implementing one of the UserInt interface methods;
+* a factory that returns an address of a structure, `repository`, that implements the `RepositoryInt` interface;
+
+`~/projects/go-frameworks-eval/src/cmd/repositoty/user.go`
 ```
-package models
+...
 
-import (
-	"database/sql/driver"
-	"encoding/json"
-	"errors"
-	"time"
-) 
+type repository struct{}
 
-type User struct {
-  Id        int64     `json:"id"`
-  Name      string    `json:"name"`
-  Email     string    `json:"email"`
-  Password  string    `json:"password"`
-  CreatedAt time.Time `json:"created_at"`
-  UpdatedAt time.Time `json:"updated_at"`
+// New is a factory function for store layer that returns an interface type, RepositoryInt
+func New() UserInt {
+   return repository{}
 }
 
-func (u User) Value() (driver.Value, error) {
-	return json.Marshal(u)
+// A RepositoryInt interface method
+// inserts a record in the user table
+func (repo repository) Create(ctx *gofr.Context, user *model.User) (*model.User, error) {
+	panic("unimplemented")
 }
 
-func (u *User) Scan(value interface{}) error {
-	b, ok := value.([]byte)
-	if !ok {
-		return errors.New("type assertion to []byte failed")
-	}
-
-	return json.Unmarshal(b, &u)
+// A RepositoryInt interface method
+func (s repository) GetByID(ctx *gofr.Context, id int64) (*model.User, error) {
+	panic("unimplemented")
 }
+
+
+// A RepositoryInt interface method
+func (s repository) GetAll(ctx *gofr.Context) ([]model.User, error) {
+	panic("unimplemented")
+}
+
+// A RepositoryInt interface method
+func (s repository) Update(ctx *gofr.Context, order *model.User) (*model.User, error) {
+	panic("unimplemented")
+}
+
+// A RepositoryInt interface method
+func (s repository) Delete(ctx *gofr.Context, id int64) error {
+	panic("unimplemented")
+}
+
 ```
+  
 
-# Handler
 `~/projects/go-frameworks-eval/src/cmd/handlers/user.go`
 ```
 Write the `User` handler in the `handlers` folder:
