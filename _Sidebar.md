@@ -10,6 +10,7 @@
     * [service](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Services)
     * [handler]()
     * [routers]()
+    * [validation]()
   * [Observability]()
   * [Adding REST Handlers]()
 * [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
