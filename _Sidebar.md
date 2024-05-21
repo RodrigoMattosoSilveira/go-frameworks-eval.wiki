@@ -7,7 +7,7 @@
   * [Write the API Framework - EXT](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Write-API-Framework-EXT)
     * [model](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Model)
     * [repository](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Repository)
-    * [service]()
+    * [service](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Services)
     * [handler]()
     * [routers]()
   * [Observability]()
