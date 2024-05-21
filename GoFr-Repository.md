@@ -10,7 +10,7 @@ We define two structures:
 ## `User` logic 
 It consists of:
 * a local structure, `repository`;
-* a factory that returns an address of a structure, `repositor`, with fields with the address of methods that implement the `RepositoryUserInt` interface;
+* a factory that returns an address of a structure, `repository`, with fields with the address of methods that implement the `RepositoryUserInt` interface;
 * The methods to implement `RepositoryUserInt` interface;
 
 
