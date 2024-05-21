@@ -21,7 +21,7 @@ It consists of:
 type repository struct{}
 
 // New is a factory function for store layer that returns an interface type, RepositoryInt
-func New() UserInt {
+func New() RepositoryUserInt {
    return repository{}
 }
 
