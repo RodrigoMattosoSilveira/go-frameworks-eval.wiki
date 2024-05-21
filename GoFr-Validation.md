@@ -25,7 +25,7 @@ Last but not least, you can use one of the many Online REST API Testing Tools; I
 {"name": "Albert Einstein", "email": "einstein@mail.com", "password": "einstein123"}
 ```
 
-If the user is read successfully, you will get the following response.
+If the user is created successfully, you will get the following response.
 
 ```
 {
@@ -125,7 +125,7 @@ Last but not least, you can use one of the many Online REST API Testing Tools; I
 No Input
 ```
 
-If the user is read successfully, you will get the following response.
+If the users are read successfully, you will get the following response.
 
 ```
 {
@@ -161,48 +161,7 @@ mysql> select * from user where id = 15;
 +----+-----------------+-------------------+-------------+---------------------+---------------------+--------+
 1 row in set (0.00 sec)
 ```
-# Insert a User record
-## Using cURL
-This is the simplest way. With the server running, execute the following command at a terminal window:
-the command line:
-$ curl -X POST --json '{"name": "Albert Einstein", "email": "einstein@mail.com", "password": "einstein123"}' localhost:9000/user
-{"data":{"id":15,"name":"Albert Einstein","email":"einstein@mail.com","password":"einstein123","active":"yes","created_at":"2024-05-20T18:26:56-07:00","updated_at":"2024-05-20T18:26:56-07:00"}}
-```
-## Use `mysql` to inspect it
-With the server running, and `mysql` running on its own terminal window:
-```
-mysql> select * from user where id = 15;;
-```
-mysql> select * from user where id = 15;
-+----+-----------------+-------------------+-------------+---------------------+---------------------+--------+
-| id | name            | email             | password    | created_at          | updated_at          | active |
-+----+-----------------+-------------------+-------------+---------------------+---------------------+--------+
-| 15 | Albert Einstein | einstein@mail.com | einstein123 | 2024-05-20 18:26:56 | 2024-05-20 18:26:56 | yes    |
-+----+-----------------+-------------------+-------------+---------------------+---------------------+--------+
-1 row in set (0.00 sec)
-```
-## Using a Web browser
-Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a POST request to the http://localhost:9000/user endpoint with the following request body.
 
-```
-{"name": "Issak Newton", "email": "newton@mail.com", "password": "newton123"}
-```
-
-If the user is read successfully, you will get the following response.
-
-```
-{
-    "data": {
-        "id": 17,
-        "name": "Issak Newton",
-        "email": "newton@mail.com",
-        "password": "newton123",
-        "active": "yes",
-        "created_at": "2024-05-20T18:58:26-07:00",
-        "updated_at": "2024-05-20T18:58:26-07:00"
-    }
-}
-```
 # Update a User record
 ## Using cURL
 This is the simplest way. With the server running, execute the following command at a terminal window:
@@ -243,4 +202,36 @@ If the user is updated successfully, you will get the following response.
         "updated_at": "2024-05-20T19:01:53-07:00"
     }
 }
+```
+
+# Delete a User record
+Notice that we recommend physically removing a record from the database only in special circumstances; instead, we use a flag, `active`, to indicate whether the user is active; therefore, to delete a record, all we have to do it to update the flag to no.
+## Using cURL
+This is the simplest way. With the server running, execute the following command at a terminal window:
+the command line:
+$ curl -X DELETE localhost:9000/user/15
+```
+## Use `mysql` to inspect it
+With the server running, and `mysql` running on its own terminal window:
+
+```
+mysql> select * from user where id = 15;
++----+-----------------+-------------------+-------------+---------------------+---------------------+--------+
+| id | name            | email             | password    | created_at          | updated_at          | active |
++----+-----------------+-------------------+-------------+---------------------+---------------------+--------+
+| 15 | Albert Einstein | einstein@mail.com | einstein789 | 2024-05-20 18:26:56 | 2024-05-20 19:07:39 | no     |
++----+-----------------+-------------------+-------------+---------------------+---------------------+--------+
+1 row in set (0.00 sec)
+```
+## Using a Web browser
+Last but not least, you can use one of the many Online REST API Testing Tools; I used [REQBIN](https://reqbin.com/]. You can test the API by sending a DELETE request to the http://localhost:9000/user endpoint with the following request body.
+
+```
+no input
+```
+
+If the user is deleted successfully, you will get the following response.
+
+```
+no response8
 ```
