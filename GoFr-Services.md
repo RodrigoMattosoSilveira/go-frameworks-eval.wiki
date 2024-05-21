@@ -7,7 +7,7 @@ We define two structures:
 ## Interface
 `~/projects/go-frameworks-eval/src/cmd/services/interface.go`
 ```
-package repository
+package services
 
 import (
 	"gofr.dev/pkg/gofr"
@@ -15,7 +15,7 @@ import (
 	"madronetek.com/go-frameworks-eval/cmd/model"
 )
 
-type RepositoryUserInt interface {
+type ServicesUserInt interface {
 	Create(ctx *gofr.Context, user *model.User) (*model.User, error)
 	GetAll(ctx *gofr.Context) ([]model.User, error)
 	GetByID(ctx *gofr.Context, id int64) (*model.User, error)
