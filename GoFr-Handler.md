@@ -10,7 +10,7 @@ It consists of:
 
 
 `~/projects/go-frameworks-eval/src/cmd/handler/user.go`
-
+```
 type handler struct {
 	service service.ServiceUserInt
 }
