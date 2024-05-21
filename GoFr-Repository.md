@@ -10,8 +10,9 @@ We define two structures:
 ## `User` logic 
 It consists of:
 * a local structure, `repository`;
-* one method per supported HTTP command, Creaste/Gry/GetById/Update/Delete; these methods, each implementing one of the RepositoryUserInt interface;
-* a factory that returns an address of a structure, `repository`, with elements that implements the `RepositoryUserInt` interface;
+* a factory that returns an address of a structure, `repositor`, with fields with the address of methods that implement the `RepositoryUserInt` interface;
+* The methods to implement `RepositoryUserInt` interface;
+
 
 `~/projects/go-frameworks-eval/src/cmd/repositoty/user.go`
 ```
