@@ -6,6 +6,7 @@ The pipeline to handle HTTP commands consists of
 * a `repository` to handle interactions with the persistence layer;
 * a `service` to handle middleware functionality, it will be passthrough in this example;
 * a `handler` to marshal the `domain data` from the `HTTP request` into the `type`, to validate the `domain data`, and to establish the hooks required by `GoFr` to handle the domain's `HTTP requests`;
+* One routing statement per supported HTTP command, POST{i}/GET/GET{i}/PUT{i}/DELETE{i};
 
 # Model
 [link]() to `Github` `User` model package
@@ -15,20 +16,20 @@ A few comments about the `User` type:
 * UpdatedAt - The RDMS adds it when it inserts the record, and updates when it updates any of the record's columns; 
 * DeletedAt - The RDMS adds it when it deletes the record; used by filters selecting only active record(s);
 
-
 # Repository
+The `repository` package hosts two artifacts:
 We define two structures:
-* `RepositoryInt` exposes the interface required by `GoFr`;
-* `User` package, handles actual interactions with the `RDMS`;
+* `RepositoryUserInt` exposes the interface required by `GoFr`;
+* `User`, logic to handle interactions with the `RDMS`;
 
-## `UserInt` interface
-[link]() to Github `RepositoryInt` interface file
+## `RepositoryUserInt` interface
+[link]() to Github `RepositoryUserInt` interface file
 
-## `User` package 
-This package consists of:
+## `User` logic 
+It consists of:
 * a local structure, `repository`;
-* a number of `repository` methods, each implementing one of the UserInt interface methods;
-* a factory that returns an address of a structure, `repository`, that implements the `RepositoryInt` interface;
+* one method per supported HTTP command, Creaste/Gry/GetById/Update/Delete; these methods, each implementing one of the RepositoryUserInt interface;
+* a factory that returns an address of a structure, `repository`, with elements that implements the `RepositoryUserInt` interface;
 
 `~/projects/go-frameworks-eval/src/cmd/repositoty/user.go`
 ```
@@ -70,11 +71,29 @@ func (s repository) Delete(ctx *gofr.Context, id int64) error {
 
 ```
   
+# Services
+The `service` package hosts two artifacts:
+We define two structures:
+* `ServiceUserInt` exposes the interface required by `GoFr`;
+* `Service`, unimplemented middleware logic;
 
-`~/projects/go-frameworks-eval/src/cmd/handlers/user.go`
+`~/projects/go-frameworks-eval/src/cmd/services/interface.go`
 ```
-Write the `User` handler in the `handlers` folder:
-`~/projects/go-frameworks-eval/src/handlers/user.go`
+package repository
+
+import (
+	"gofr.dev/pkg/gofr"
+
+	"madronetek.com/go-frameworks-eval/cmd/model"
+)
+
+type RepositoryUserInt interface {
+	Create(ctx *gofr.Context, user *model.User) (*model.User, error)
+	GetAll(ctx *gofr.Context) ([]model.User, error)
+	GetByID(ctx *gofr.Context, id int64) (*model.User, error)
+	Update(ctx *gofr.Context, user *model.User) (*model.User, error)
+	Delete(ctx *gofr.Context, id int64) error
+}
 ```
 package handlers
 
