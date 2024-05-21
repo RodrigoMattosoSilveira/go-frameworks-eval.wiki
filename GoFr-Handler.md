@@ -5,49 +5,111 @@
 ## `User` Handler logic 
 It consists of:
 * a local structure, `handler`;
-* a factory that returns an address of a structure, `handler`, with the injected address of the corresponding `CRUD` handling logic in the `service` layer;
+* a factory that returns an address of a structure, `handler`, hooking it to the `service` layer;
 * The methods to implement `the routed calls`;
 
 
-`~/projects/go-frameworks-eval/src/cmd/service/user.go`
-```
-...
+`~/projects/go-frameworks-eval/src/cmd/handler/user.go`
 
-type service struct{}
-
-// New is a factory function for store layer that returns an interface type, RepositoryInt
-func New() UserInt {
-   return service{}
+type handler struct {
+	service service.ServiceUserInt
 }
 
-// A ServiceUserInt interface method - inserts a record in the user table
+// New - is a factory function to inject service in handler.
 //
-func (s service) Create(ctx *gofr.Context, order *model.User) (*model.User, error) {
-	return s.store.Create(ctx, order)
+//nolint:revive // handler has to be unexported
+func New(s  service.ServiceUserInt) handler {
+	return handler{service: s}
 }
 
-// A ServiceUserInt interface method - reads all records in the user table
-//
-func (s service) GetAll(ctx *gofr.Context) ([]model.User, error) {
-	return s.store.GetAll(ctx)
+func (h handler) Create(ctx *gofr.Context) (interface{}, error) {
+	var user model.User
+
+	err := ctx.Bind(&user)
+	if err != nil {
+		return nil, errors.New("invalid param: body")
+	}
+
+	resp, err := h.service.Create(ctx, &user)
+	if err != nil {
+		return resp, err
+	}
+
+	return resp, nil
 }
 
-// A ServiceUserInt interface method - reads a record in the user table
-//
-func (s service) GetByID(ctx *gofr.Context, id int64) (*model.User, error) {
-	return s.store.GetByID(ctx, id)
+func (h handler) GetAll(ctx *gofr.Context) (interface{}, error) {
+	resp, err := h.service.GetAll(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	return resp, nil
 }
 
-// A ServiceUserInt interface method - updates a record in the user table
-//
-func (s service) Update(ctx *gofr.Context, order *model.User) (*model.User, error) {
-	return s.store.Update(ctx, order)
+func (h handler) GetByID(ctx *gofr.Context) (interface{}, error) {
+	_id := ctx.PathParam("id")
+	if _id == "" {
+		return nil, errors.New("missing param: ID")
+	}
+
+	id, err := strconv.ParseInt(_id, 10, 64)
+	if err != nil {
+		return nil, err
+	}
+
+	resp, err := h.service.GetByID(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+
+	return resp, nil
 }
 
-// A ServiceUserInt interface method - deletes a record in the user table
-//
-func (s service) Delete(ctx *gofr.Context, id int64) error {
-	return s.store.Delete(ctx, id)
+func (h handler) Update(ctx *gofr.Context) (interface{}, error) {
+	var user model.User
+
+	_id := ctx.PathParam("id")
+	if _id == "" {
+		return nil, errors.New("missing param: ID")
+	}
+
+	id, err := strconv.ParseInt(_id, 10, 64)
+	if err != nil {
+		return nil, err
+	}
+
+	user.Id = id
+
+	err = ctx.Bind(&user)
+	if err != nil {
+		return nil, errors.New("invalid param: body")
+	}
+
+	resp, err := h.service.Update(ctx, &user)
+	if err != nil {
+		return nil, err
+	}
+
+	return resp, nil
 }
 
+func (h handler) Delete(ctx *gofr.Context) (interface{}, error) {
+	_id := ctx.PathParam("id")
+	if _id == "" {
+		return nil, errors.New("missing param: ID")
+	}
+
+	id, err := strconv.ParseInt(_id, 10, 64)
+	if err != nil {
+		return nil, err
+	}
+	
+	err = h.service.Delete(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+
+	return id, nil
+}
 ```
