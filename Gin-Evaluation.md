@@ -7,4 +7,6 @@ At first glance and at the core, [Gin](https://gin-gonic.com/) is similar to `Ec
   * Use dependency injection to thread each domain entity's repository, service, and handler;
   * Define routes, one per domain entity x CRUD operation;
 
-The main distinguishing factor between the three is their contexts, where we find subtle differences to handle authentication, logging, etc. For instance, `GoFr` initializes the database based on environment variables, whereas `Echo` requires SWE work.
+The main distinguishing factor between the three is their contexts, where we find subtle differences to handle authentication, logging, etc. For instance:
+* `GoFr` initializes the environment based on files at the `src/configs` directory, whereas `Echo` requires SWE work.
+* `GoFr` initializes the database based on environment variables, whereas `Echo` requires SWE work.
