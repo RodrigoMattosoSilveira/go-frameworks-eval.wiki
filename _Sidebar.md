@@ -11,7 +11,7 @@
     * [service](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Services)
     * [handler]()
     * [routers]()
-    * [validation]()
+    * [validation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Validation)
   * [Observability]()
   * [Adding REST Handlers]()
 * [Echo Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Echo-Evaluation)
