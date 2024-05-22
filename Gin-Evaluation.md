@@ -10,3 +10,4 @@ At first glance and at the core, [Gin](https://gin-gonic.com/) is similar to `Ec
 The main distinguishing factor between the three is their contexts, where we find subtle differences to handle authentication, logging, etc. For instance:
 * `GoFr` initializes the environment based on files at the `src/configs` directory, whereas `Echo` requires SWE work.
 * `GoFr` initializes the database based on environment variables, whereas `Echo` requires SWE work.
+* The `GoFr` context includes the database context, whereas `Echo` requires SWE work.
