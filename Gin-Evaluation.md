@@ -11,3 +11,6 @@ The main distinguishing factor between the three is their contexts, where we fin
 * `GoFr` initializes the environment based on files at the `src/configs` directory, whereas `Echo` requires SWE work.
 * `GoFr` initializes the database based on environment variables, whereas `Echo` requires SWE work.
 * The `GoFr` context includes the database context, whereas `Echo` requires SWE work.
+
+# Gin
+* Using `CompileDaemon -recursive=true -directory="./projects/go-frameworks-eval/src"` to watch changes and rebuild the app
