@@ -1,6 +1,6 @@
 * [Home](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki)
 * [Project and Database setup](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Database-setup)
-* [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluatio)
+* [Gin Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/Gin-Evaluation)
 * [GoFr Evaluation](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Evaluatio)
   * [Install GoFr](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Installation)
   * [Create the API](https://github.com/RodrigoMattosoSilveira/go-frameworks-eval/wiki/GoFr-Create-the-API)
