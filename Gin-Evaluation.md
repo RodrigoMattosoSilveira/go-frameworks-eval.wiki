@@ -14,3 +14,5 @@ The main distinguishing factor between the three is their contexts, where we fin
 
 # Gin
 * Using `CompileDaemon -recursive=true -directory="./projects/go-frameworks-eval/src"` to watch changes and rebuild the app
+* `GORM's` migration creates a table with a name that is the plural of the model; I would prefer it to be the same name!
+* `GORM's` migration adds a table column, `created_at`, which I did not plan on using.
